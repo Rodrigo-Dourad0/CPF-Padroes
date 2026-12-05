@@ -16,7 +16,7 @@ import br.com.cfp.classes.clExceptions;
  *
  * @author comp8
  */
-public class TelaLogin extends javax.swing.JDialog {
+public class TelaLogin extends javax.swing.JDialog implements br.com.cfp.mvp.view.LoginView {
 
     private java.awt.Frame parent;
     private clBotoesLogin botoes = new clBotoesLogin(this);
@@ -48,6 +48,31 @@ public class TelaLogin extends javax.swing.JDialog {
     }
     
     
+    @Override
+    public clLogin getCredentials()
+    {
+        return setaUsuario();
+    }
+
+    @Override
+    public void close()
+    {
+        dispose();
+    }
+
+    @Override
+    public void saveUsername() throws java.io.IOException
+    {
+        salvaUsuarioArquivo();
+    }
+
+    @Override
+    public void showMessage(String message, int type)
+    {
+        javax.swing.JOptionPane.showMessageDialog(this, message, "CFP - Informa",
+                type == WARNING_MESSAGE ? javax.swing.JOptionPane.WARNING_MESSAGE : javax.swing.JOptionPane.INFORMATION_MESSAGE);
+    }
+
     public clLogin setaUsuario()
     {
         clLogin login = new clLogin();
@@ -83,6 +108,16 @@ public class TelaLogin extends javax.swing.JDialog {
 
     public void setiCodUsuario(int iCodUsuario) {
         this.iCodUsuario = iCodUsuario;
+    }
+
+    @Override
+    public void setValid(boolean valid) {
+        setValido(valid);
+    }
+
+    @Override
+    public void setUserCode(int userCode) {
+        setiCodUsuario(userCode);
     }
     
     

@@ -6,7 +6,7 @@ import java.awt.event.ActionListener;
 
 /* @author Joao Filipe
  */
-public class CadastroUsuario extends javax.swing.JInternalFrame {
+public class CadastroUsuario extends javax.swing.JInternalFrame implements br.com.cfp.mvp.view.UsuarioView {
 
     private clBotoesUsuario botoes = new clBotoesUsuario(this);
     
@@ -66,6 +66,12 @@ public class CadastroUsuario extends javax.swing.JInternalFrame {
     public void fecharJanela() {
 
         this.dispose();
+    }
+
+    @Override
+    public void showMessage(String message, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, message, "CFP - Informa",
+                type == WARNING_MESSAGE ? javax.swing.JOptionPane.WARNING_MESSAGE : javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
 
     public CadastroUsuario() {

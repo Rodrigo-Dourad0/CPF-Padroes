@@ -13,7 +13,7 @@ import br.com.cfp.eventos.clBotoesRenda;
  *
  * @author emerson
  */
-public class CadastroRenda extends javax.swing.JInternalFrame {
+public class CadastroRenda extends javax.swing.JInternalFrame implements br.com.cfp.mvp.view.RendaView {
 
     private clBotoesRenda eventos = new clBotoesRenda(this);
     private int iCodUsuario;
@@ -331,6 +331,17 @@ public class CadastroRenda extends javax.swing.JInternalFrame {
 
     public int getiCodUsuario() {
         return iCodUsuario;
+    }
+
+    @Override
+    public int getUserCode() {
+        return iCodUsuario;
+    }
+
+    @Override
+    public void showMessage(String message, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, message, "CFP - Informa",
+                type == WARNING_MESSAGE ? javax.swing.JOptionPane.WARNING_MESSAGE : javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
     
     

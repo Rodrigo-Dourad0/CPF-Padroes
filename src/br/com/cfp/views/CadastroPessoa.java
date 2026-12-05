@@ -14,7 +14,7 @@ import java.awt.event.ActionListener;
  *
  * @author emerson
  */
-public class CadastroPessoa extends javax.swing.JInternalFrame {
+public class CadastroPessoa extends javax.swing.JInternalFrame implements br.com.cfp.mvp.view.PessoaView {
 
     private ActionListener listener;
     private clBotoesPessoa botoes = new clBotoesPessoa(this);
@@ -408,6 +408,22 @@ public class CadastroPessoa extends javax.swing.JInternalFrame {
 
     public int getiCodUsuario() {
         return iCodUsuario;
+    }
+
+    @Override
+    public int getUserCode() {
+        return iCodUsuario;
+    }
+
+    @Override
+    public void fecharJanela() {
+        dispose();
+    }
+
+    @Override
+    public void showMessage(String message, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, message, "CFP - Informa",
+                type == WARNING_MESSAGE ? javax.swing.JOptionPane.WARNING_MESSAGE : javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
     
     

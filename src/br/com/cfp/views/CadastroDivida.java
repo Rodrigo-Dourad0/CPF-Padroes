@@ -12,7 +12,7 @@ import br.com.cfp.eventos.clBotoesDivida;
  *
  * @author emerson
  */
-public class CadastroDivida extends javax.swing.JInternalFrame {
+public class CadastroDivida extends javax.swing.JInternalFrame implements br.com.cfp.mvp.view.DividaView {
 
     private clBotoesDivida botoes = new clBotoesDivida(this);
     private int iCodUsuario;
@@ -335,6 +335,17 @@ public class CadastroDivida extends javax.swing.JInternalFrame {
 
     public int getiCodUsuario() {
         return iCodUsuario;
+    }
+
+    @Override
+    public int getUserCode() {
+        return iCodUsuario;
+    }
+
+    @Override
+    public void showMessage(String message, int type) {
+        javax.swing.JOptionPane.showMessageDialog(this, message, "CFP - Informa",
+                type == WARNING_MESSAGE ? javax.swing.JOptionPane.WARNING_MESSAGE : javax.swing.JOptionPane.INFORMATION_MESSAGE);
     }
      
      

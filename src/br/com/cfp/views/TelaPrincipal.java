@@ -12,7 +12,7 @@ import javax.swing.JDialog;
 import javax.swing.JInternalFrame;
 
 
-public class TelaPrincipal extends javax.swing.JFrame {
+public class TelaPrincipal extends javax.swing.JFrame implements br.com.cfp.mvp.view.MainView {
 
     private clBotoesTelaPrincipal eventosBotao = new clBotoesTelaPrincipal(this);
     private int iCodUsuario;
@@ -155,6 +155,12 @@ public class TelaPrincipal extends javax.swing.JFrame {
             }
         });
     }
+    @Override
+    public void sair()
+    {
+        System.exit(0);
+    }
+
     public void abrirLogin()
     {
           new clLog("Abrindo tela de login");
